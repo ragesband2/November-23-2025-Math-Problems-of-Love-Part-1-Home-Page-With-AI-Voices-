@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Problems of Love - Interactive Advice</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e91e63;
+            --secondary-color: #ff6090;
+            --accent-color: #f50057;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --dark-bg: #222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text y="50" font-size="100">💕</text></svg>');
+            background-size: 100px 100px;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(-100px) translateY(-100px); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .advice-section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .advice-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: var(--primary-color);
+        }
+
+        .advice-question {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .advice-question:hover {
+            color: var(--accent-color);
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .choice {
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .choice:hover {
+            background-color: #f9f9f9;
+            transform: translateX(5px);
+        }
+
+        .choice.correct {
+            background-color: rgba(76, 175, 80, 0.1);
+            border-color: #4CAF50;
+        }
+
+        .choice-label {
+            font-weight: bold;
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .explanation {
+            padding: 1rem;
+            background-color: rgba(233, 30, 99, 0.05);
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .voice-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .voice-indicator:hover {
+            transform: scale(1.1);
+        }
+
+        .voice-indicator.speaking {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(233, 30, 99, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(233, 30, 99, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(233, 30, 99, 0); }
+        }
+
+        .homepages-section {
+            margin-top: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .homepages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .homepage-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .homepage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .homepage-image {
+            height: 200px;
+            background-color: var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .homepage-image i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: white;
+        }
+
+        .homepage-content {
+            padding: 1.5rem;
+        }
+
+        .homepage-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .homepage-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .voice-controls {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 999;
+        }
+
+        .voice-btn {
+            background-color: white;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .voice-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .voice-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateX(120%);
+            transition: transform 0.3s;
+            z-index: 1001;
+            max-width: 300px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .homepages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Math Problems of Love</h1>
+        <p class="subtitle">Interactive Relationship Advice with AI Voice</p>
+    </header>
+
+    <div class="container">
+        <div class="advice-section">
+            <h2 class="advice-question" data-text="Kapag ayaw nya na. ~ red flag">Kapag ayaw nya na. ~ red flag</h2>
+            <div class="choices">
+                <div class="choice" data-correct="false">
+                    <span class="choice-label">a.</span> Single sya habambuhay
+                </div>
+                <div class="choice" data-correct="true">
+                    <span class="choice-label">b.</span> May iba nayan
+                </div>
+            </div>
+            <div class="explanation">
+                Kasi once may iba na sya hanap ka iba para kapag sya hindi makamove on sayo. Gamitin mo utak mo hindi mo na sya mahal agad. Mahal ko si third party.
+            </div>
+        </div>
+
+        <div class="advice-section">
+            <h2 class="advice-question" data-text="Kapag selos sya kasi iba na mahal mo. ~ red flag">Kapag selos sya kasi iba na mahal mo. ~ red flag</h2>
+            <div class="choices">
+                <div class="choice" data-correct="false">
+                    <span class="choice-label">a.</span> Babalikan pa ba si ex kasi sila na
+                </div>
+                <div class="choice" data-correct="true">
+                    <span class="choice-label">b.</span> Hindi na!
+                </div>
+            </div>
+            <div class="explanation">
+                Kasi once nakarating ito kayna third party ng ex nya. Kapag sinabi nya ex mo ba ito. Akala ko break na kayo. Kayo na ba ulit. Alis ka na doon. Para kapag si ex ginawang tanga ni third party dadami exes nya. Ako dadami na mga jowa ko.
+            </div>
+        </div>
+
+        <div class="advice-section">
+            <h2 class="advice-question" data-text="Kapag sinabi nina ex break na tayo. At hindi na sya single at safe. ~ red flag">Kapag sinabi nina ex break na tayo. At hindi na sya single at safe. ~ red flag</h2>
+            <div class="choices">
+                <div class="choice" data-correct="false">
+                    <span class="choice-label">a.</span> Hindi ko sya ibrebreak
+                </div>
+                <div class="choice" data-correct="true">
+                    <span class="choice-label">b.</span> Break ko sya may iba pa naman diyan e
+                </div>
+            </div>
+            <div class="explanation">
+                Kasi hindi naman sya yung babae sa earth. May iba pa naman diyan mahal ko sila basta walang sabit.
+            </div>
+        </div>
+
+        <div class="advice-section">
+            <h2 class="advice-question" data-text="Kung ayaw ng babae ang open relationship at gust nya ikaw lang wala ng iba. Ano gagawin mo. ~ red flag">Kung ayaw ng babae ang open relationship at gust nya ikaw lang wala ng iba. Ano gagawin mo. ~ red flag</h2>
+            <div class="choices">
+                <div class="choice" data-correct="false">
+                    <span class="choice-label">a.</span> Mahal ko sya akin lang sya walang iba
+                </div>
+                <div class="choice" data-correct="true">
+                    <span class="choice-label">b.</span> Wag ka stick to one katangahan yan hindi makamove on. Kapag taken si ex ayawan na.
+                </div>
+            </div>
+            <div class="explanation">
+                Gayahin mo sina Bugoy na Kokoy lahat imbitado. Kapag open safe kasi single kasal sa puso.
+            </div>
+        </div>
+
+        <div class="homepages-section">
+            <h2 class="section-title">Homepage Designs for Love Advice</h2>
+            <div class="homepages-grid">
+                <div class="homepage-card">
+                    <div class="homepage-image">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="homepage-content">
+                        <h3 class="homepage-title" data-text="Interactive Digital Artist Portfolio">Interactive Digital Artist Portfolio</h3>
+                        <p class="homepage-description">A visually stunning portfolio showcasing love-themed digital art with interactive elements that respond to user gestures and clicks.</p>
+                    </div>
+                </div>
+
+                <div class="homepage-card">
+                    <div class="homepage-image">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="homepage-content">
+                        <h3 class="homepage-title" data-text="SaaS Product Landing Page with Live Demo">SaaS Product Landing Page with Live Demo</h3>
+                        <p class="homepage-description">A modern landing page for a relationship advice app with live demo features and interactive tutorials.</p>
+                    </div>
+                </div>
+
+                <div class="homepage-card">
+                    <div class="homepage-image">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="homepage-content">
+                        <h3 class="homepage-title" data-text="Parallax Scrolling Storytelling Homepage">Parallax Scrolling "Storytelling" Homepage</h3>
+                        <p class="homepage-description">A captivating love story experience using parallax scrolling effects that bring relationship advice to life.</p>
+                    </div>
+                </div>
+
+                <div class="homepage-card">
+                    <div class="homepage-image">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="homepage-content">
+                        <h3 class="homepage-title" data-text="Data-Driven News Dashboard">Data-Driven News Dashboard</h3>
+                        <p class="homepage-description">An interactive dashboard displaying relationship statistics, trends, and insights with real-time updates.</p>
+                    </div>
+                </div>
+
+                <div class="homepage-card">
+                    <div class="homepage-image">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <div class="homepage-content">
+                        <h3 class="homepage-title" data-text="3D Product Showcase">3D Product Showcase</h3>
+                        <p class="homepage-description">A 3D interactive experience showcasing relationship advice books and products with 360° views.</p>
+                    </div>
+                </div>
+
+                <div class="homepage-card">
+                    <div class="homepage-image">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <div class="homepage-content">
+                        <h3 class="homepage-title" data-text="WebGL Particle System Background">WebGL Particle System Background</h3>
+                        <p class="homepage-description">A mesmerizing particle system background that reacts to user interaction while displaying love advice content.</p>
+                    </div>
+                </div>
+
+                <div class="homepage-card">
+                    <div class="homepage-image">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="homepage-content">
+                        <h3 class="homepage-title" data-text="AI-Powered Chatbot Interface">AI-Powered Chatbot Interface</h3>
+                        <p class="homepage-description">An intelligent chatbot interface that provides personalized relationship advice based on user responses.</p>
+                    </div>
+                </div>
+
+                <div class="homepage-card">
+                    <div class="homepage-image">
+                        <i class="fas fa-chalkboard"></i>
+                    </div>
+                    <div class="homepage-content">
+                        <h3 class="homepage-title" data-text="Collaborative Online Whiteboard">Collaborative Online Whiteboard</h3>
+                        <p class="homepage-description">A shared digital space where couples can visualize their relationship goals and work through challenges together.</p>
+                    </div>
+                </div>
+
+                <div class="homepage-card">
+                    <div class="homepage-image">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <div class="homepage-content">
+                        <h3 class="homepage-title" data-text="Immersive Audio-Visual Experience">Immersive Audio-Visual Experience</h3>
+                        <p class="homepage-description">A sensory-rich experience combining music, visuals, and narration to deliver powerful relationship advice.</p>
+                    </div>
+                </div>
+
+                <div class="homepage-card">
+                    <div class="homepage-image">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="homepage-content">
+                        <h3 class="homepage-title" data-text="E-commerce with Advanced Filtering">E-commerce with Advanced Filtering and "Quick View"</h3>
+                        <p class="homepage-description">A sophisticated online store for relationship advice products with smart filtering and quick preview options.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="voice-controls">
+        <div class="voice-btn" id="voice-toggle" title="Toggle Voice">
+            <i class="fas fa-volume-up"></i>
+        </div>
+        <div class="voice-btn" id="voice-speed" title="Voice Speed">
+            <i class="fas fa-tachometer-alt"></i>
+        </div>
+    </div>
+
+    <div class="voice-indicator" id="voice-indicator">
+        <i class="fas fa-microphone"></i>
+    </div>
+
+    <div class="notification" id="notification">
+        <div class="notification-title">Voice Feature</div>
+        <div class="notification-message">Click on any text to hear it spoken!</div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Math Problems of Love. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Text-to-speech functionality
+        let speechEnabled = true;
+        let speechRate = 1.0;
+        let speechSynthesis = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Initialize voice indicator
+        const voiceIndicator = document.getElementById('voice-indicator');
+        const voiceToggle = document.getElementById('voice-toggle');
+        const voiceSpeed = document.getElementById('voice-speed');
+        const notification = document.getElementById('notification');
+
+        // Show notification on page load
+        setTimeout(() => {
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }, 1000);
+
+        // Toggle voice on/off
+        voiceToggle.addEventListener('click', () => {
+            speechEnabled = !speechEnabled;
+            voiceToggle.classList.toggle('active');
+            
+            if (speechEnabled) {
+                showNotification('Voice Enabled', 'Click on text to hear it spoken');
+            } else {
+                showNotification('Voice Disabled', 'Click the microphone icon to enable');
+                speechSynthesis.cancel();
+                voiceIndicator.classList.remove('speaking');
+            }
+        });
+
+        // Change voice speed
+        voiceSpeed.addEventListener('click', () => {
+            const speeds = [0.8, 1.0, 1.2, 1.5];
+            const currentIndex = speeds.indexOf(speechRate);
+            speechRate = speeds[(currentIndex + 1) % speeds.length];
+            
+            showNotification('Voice Speed', `${speechRate}x`);
+        });
+
+        // Function to show notification
+        function showNotification(title, message) {
+            const notificationTitle = notification.querySelector('.notification-title');
+            const notificationMessage = notification.querySelector('.notification-message');
+            
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+
+        // Function to speak text
+        function speakText(text) {
+            if (!speechEnabled) return;
+            
+            // Cancel any ongoing speech
+            speechSynthesis.cancel();
+            
+            // Create new utterance
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            currentUtterance.rate = speechRate;
+            currentUtterance.pitch = 1.0;
+            currentUtterance.volume = 1.0;
+            
+            // Set up event handlers
+            currentUtterance.onstart = () => {
+                voiceIndicator.classList.add('speaking');
+            };
+            
+            currentUtterance.onend = () => {
+                voiceIndicator.classList.remove('speaking');
+            };
+            
+            // Speak the text
+            speechSynthesis.speak(currentUtterance);
+        }
+
+        // Add click event to all text elements
+        document.querySelectorAll('.advice-question, .choice, .explanation, .homepage-title, .homepage-description').forEach(element => {
+            element.addEventListener('click', () => {
+                const text = element.getAttribute('data-text') || element.textContent;
+                speakText(text);
+            });
+        });
+
+        // Handle choice clicks
+        document.querySelectorAll('.choice').forEach(choice => {
+            choice.addEventListener('click', () => {
+                const isCorrect = choice.getAttribute('data-correct') === 'true';
+                const explanation = choice.closest('.advice-section').querySelector('.explanation');
+                
+                // Reset all choices in this section
+                choice.closest('.advice-section').querySelectorAll('.choice').forEach(c => {
+                    c.classList.remove('correct');
+                });
+                
+                // Mark the correct choice
+                if (isCorrect) {
+                    choice.classList.add('correct');
+                    explanation.classList.add('show');
+                    speakText(explanation.textContent);
+                } else {
+                    // Find and speak the correct answer
+                    const correctChoice = choice.closest('.advice-section').querySelector('.choice[data-correct="true"]');
+                    correctChoice.classList.add('correct');
+                    explanation.classList.add('show');
+                    speakText(`Incorrect. The correct answer is ${correctChoice.textContent}. ${explanation.textContent}`);
+                }
+            });
+        });
+
+        // Handle voice indicator click
+        voiceIndicator.addEventListener('click', () => {
+            if (currentUtterance) {
+                if (speechSynthesis.speaking && !speechSynthesis.paused) {
+                    speechSynthesis.pause();
+                    voiceIndicator.innerHTML = '<i class="fas fa-pause"></i>';
+                } else if (speechSynthesis.paused) {
+                    speechSynthesis.resume();
+                    voiceIndicator.innerHTML = '<i class="fas fa-microphone"></i>';
+                }
+            }
+        });
+
+        // Set initial state
+        voiceToggle.classList.add('active');
+    </script>
+</body>
+</html>
